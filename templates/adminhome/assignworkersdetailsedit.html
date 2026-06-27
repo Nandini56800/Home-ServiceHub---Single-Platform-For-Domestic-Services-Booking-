@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  {%include "adminhome/meta_tag.html"%}
+  </head>
+  <body class="app sidebar-mini rtl">
+    <!-- Navbar-->
+    {%include "adminhome/header.html"%}
+    <!-- Sidebar menu-->
+    {%include "adminhome/sidebar.html"%}
+    <main class="app-content">
+      <div class="app-title">
+        <div>
+          <h1><i class="fa fa-edit"></i> Form Samples</h1>
+          <p>Sample forms</p>
+        </div>
+        <ul class="app-breadcrumb breadcrumb">
+          <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
+          <li class="breadcrumb-item">Forms</li>
+          <li class="breadcrumb-item"><a href="#">Sample Forms</a></li>
+        </ul>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="tile">
+            <h3 class="tile-title">Profile Page</h3>
+            <div class="tile-body">
+<form name="form1" method="post" action="/service/assignworktableform/{{aswd.id}}">
+  {% csrf_token %}
+  <p align="center"></p>
+  <table width="272" height="288" border="0" align="center">
+   
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">workersname </div></td>
+      <td><div align="center">
+        <input name="sid" type="text" id="sid"  value="{{aswd.workersname}}" class="form-control" required>
+          
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">workersdob </div></td>
+      <td><div align="center">
+        <input name="astatus" type="text" id="astatus" class="form-control" value="{{aswd.workersdob}}">
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">work experience</div></td>
+      <td><div align="center">
+        <input name="awdescp" type="text" id="awdescp" class="form-control" value="{{aswd.workersexperience}}">
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">Service Type</div></td>
+      <td><div align="center">
+        <input name="aamt" type="text" id="aamt" class="form-control" value={{aswd.servicetype}}>
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">Contact</div></td>
+      <td><div align="center">
+        <input name="acdate" type="text" id="acdate" class="form-control" value={{aswd.workerscontactnumber}}>
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">Service Name</div></td>
+      <td><div align="center">
+        <input name="service_name" type="text" id="service_name" class="form-control" value={{aswd.serviceid}}>
+      </div></td>
+    </tr>
+    <tr>
+      <td height="23" colspan="3"><div align="center">
+        <input type="submit" name="Submit" value="Submit" class="btn btn-primary" >
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        
+<input type="reset" name="Reset" value="Reset" class="btn btn-danger btn">
+      </div></td>
+    </tr>
+  </table>
+  <p>&nbsp;</p>
+</form>
+ </div>
+
+           
+          </div>
+        </div>
+        
+       
+    </main>
+    <!-- Essential javascripts for application to work-->
+    {%include "adminhome/script.html"%}
+  </body>
+</html>

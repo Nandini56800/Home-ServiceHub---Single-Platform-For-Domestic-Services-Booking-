@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "adminhome/meta_tag.html" %}
+  </head>
+  <body class="app sidebar-mini rtl">
+    <!-- Navbar -->
+    {% include "adminhome/userheader.html" %}
+    <!-- Sidebar menu -->
+    {% include "adminhome/usersidebar.html" %}
+
+    <main class="app-content">
+      <div class="app-title">
+        <div>
+          <h1><i class="fa fa-th-list"></i> Request Status</h1>
+        </div>
+        <ul class="app-breadcrumb breadcrumb side"></ul>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="tile">
+            <div class="tile-body">
+              <table class="table table-hover table-bordered" id="sampleTable">
+                <thead>
+                  <tr>
+                    <th>SL No</th>
+                    <th>Request ID</th>
+                    <th>Service</th>
+                    <th>Requested By</th>
+                    <th>Worker</th>
+                    <th>Contact</th>
+                    <th>Request Date</th>
+                    <th>Status</th>
+                    <th>Visit Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for r in ussereq %}
+                  <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ r.id }}</td>
+                    <td>{{ r.serviceid }}</td>
+                    <td>{{ r.userid }}</td>
+                    <td>{{ r.wid.workersname }}</td>
+                    <td>
+                      {% if r.requeststatus == "Accepted" %}
+                        📞 {{ r.wid.workerscontactnumber }}
+                      {% else %}
+                        —
+                      {% endif %}
+                    </td>
+                    <td>{{ r.requestdate }}</td>
+
+                    <!-- Request Status -->
+                    <td>
+                      {% if r.requeststatus == "New Request" %}
+                        <span class="btn btn-info">
+                          Your Request is Reached,
+                          <strong>{{ r.wid }}</strong> will respond soon!
+                        </span>
+                      {% elif r.requeststatus == "Accepted" %}
+                        <span class="btn btn-success">
+                          Accepted by <strong>{{ r.wid }}</strong>
+                        </span>
+                      {% elif r.requeststatus == "Rejected" %}
+                        <span class="btn btn-danger">
+                          Worker <strong>{{ r.wid }}</strong> is unavailable!
+                        </span>
+                      {% elif r.requeststatus == "Cancelled" %}
+                        <span class="btn btn-secondary">
+                          Request Cancelled
+                        </span>
+                      {% endif %}
+                    </td>
+
+                    <!-- Visit Status -->
+                    <td>
+                      {% if r.requeststatus == "Cancelled" %}
+                        <span class="text-danger">Cancelled</span>
+                      {% else %}
+                        {{ r.visit_status }}
+                      {% endif %}
+                    </td>
+
+                    <!-- Cancel Action -->
+                    <td>
+                      {% if r.visit_status == "pending" %}
+                         {% if r.requeststatus == "New Request" or r.requeststatus == "Accepted" %}
+                            {% if r.requeststatus != "Completed" and r.requeststatus != "Scheduled" %}
+                              <form method="POST" action="{% url 'cancel_request' r.id %}" style="display:inline;">
+                                 {% csrf_token %}
+                                 <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to cancel this request?');">Cancel</button>
+                              </form>
+                            {% else %}
+                             -
+                            {% endif %}
+                         {% else %}
+                         -
+                         {% endif %}
+                       {% else %}
+                       -
+                       {% endif %}
+                    </td>
+
+
+
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    {% include "adminhome/script.html" %}
+    {% include "adminhome/footer.html" %}
+  </body>
+</html>

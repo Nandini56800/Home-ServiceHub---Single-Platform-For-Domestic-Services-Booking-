@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "adminhome/meta_tag.html" %}
+  </head>
+  <body class="app sidebar-mini rtl">
+    {% include "adminhome/userheader.html" %}
+    {% include "adminhome/usersidebar.html" %}
+
+    <style>
+      .star-rating {
+        direction: rtl;
+        display: inline-flex;
+        font-size: 1.5em;
+        justify-content: flex-end;
+      }
+      .star-rating input[type="radio"] {
+        display: none;
+      }
+      .star-rating label {
+        color: #ccc;
+        cursor: pointer;
+      }
+      .star-rating input[type="radio"]:checked ~ label {
+        color: #f5b301;
+      }
+      .star-rating label:hover,
+      .star-rating label:hover ~ label {
+        color: #f5b301;
+      }
+    </style>
+
+    <main class="app-content">
+      <div class="app-title">
+        <div>
+          <h1><i class="fa fa-edit"></i> Feedback Form</h1>
+          <p>Submit feedback about the completed service</p>
+        </div>
+        <ul class="app-breadcrumb breadcrumb">
+          <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
+          <li class="breadcrumb-item">Feedback</li>
+        </ul>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="tile">
+            <h3 class="tile-title">Feedback Form</h3>
+            <div class="tile-body">
+
+            
+
+              <form name="form1" method="post" action="/service/feedbackform/">
+                {% csrf_token %}
+                <h4 class="text-center">Feedback</h4>
+                <table class="table borderless" style="width: 100%; max-width: 500px; margin: auto;">
+
+                  <tr>
+                    <td><label>User</label></td>
+                    <td>
+                      <input type="text" class="form-control" value="{{ user.userfullname }}" readonly>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td><label>Description</label></td>
+                    <td><input name="fdescp" type="text" id="fdescp" class="form-control" required></td>
+                  </tr>
+
+                  <tr>
+                    <td><label>Date</label></td>
+                    <td><input name="fdate" type="date" id="fdate" class="form-control" required></td>
+                  </tr>
+
+                  <!-- ⭐ Star Rating -->
+                  <tr>
+                    <td><label>Rating</label></td>
+                    <td>
+                      <div class="star-rating">
+                        {% for i in "54321" %}
+                          <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" required>
+                          <label for="star{{ i }}" title="{{ i }} stars">&#9733;</label>
+                        {% endfor %}
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td><label>Work</label></td>
+                    <td>
+                       <input type="text" name="workdescription" class="form-control" placeholder="Enter Work" required>
+                    </td>
+                 </tr>
+
+
+                  <tr>
+                    <td colspan="2" class="text-center">
+                      <button type="submit" class="btn btn-primary">Submit</button>
+                      <button type="reset" class="btn btn-danger">Reset</button>
+                    </td>
+                  </tr>
+                </table>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    {% include "adminhome/script.html" %}
+  </body>
+  {% include "adminhome/script.html" %}
+</html>                               

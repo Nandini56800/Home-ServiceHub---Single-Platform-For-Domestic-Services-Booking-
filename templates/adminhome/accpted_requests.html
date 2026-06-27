@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "adminhome/meta_tag.html" %}
+  </head>
+  <body class="app sidebar-mini rtl">
+    {% include "adminhome/header.html" %}
+    {% include "adminhome/sidebar.html" %}
+
+    <main class="app-content">
+      <div class="app-title">
+        <div>
+          <h1><i class="fa fa-th-list"></i> Accepted Service Requests</h1>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="tile">
+            <div class="tile-body">
+              <table class="table table-hover table-bordered" id="sampleTable">
+                <thead>
+                  <tr>
+                    <th>SL No</th>
+                    <th>Service</th>
+                    <th>Requested By</th>
+                    <th>Request Date</th>
+                    <th>Worker</th>
+                    <th>Visit Info</th>
+                    <th>Visit Status</th>
+                    <th>Work Photo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for r in usrqst %}
+                  <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ r.serviceid }}</td>
+                    <td>
+                      {{ r.userid }}<br>
+                      <small>📍 {{ r.useraddress }}</small><br>
+                      <small>📞 {{ r.usercontactnumber }}</small>
+                    </td>
+                    <td>{{ r.requestdate }}</td>
+                    <td>{{ r.wid.workersname }}</td>
+
+                    <td>
+                      {% if r.visit_date %}
+                        <strong>Date:</strong> {{ r.visit_date }}<br>
+                        <strong>Time:</strong> {{ r.visit_time }}<br>
+                        <strong>Address:</strong> {{ r.visit_address|default:"Same as user" }}
+                      {% else %}
+                        <em>Not Scheduled</em>
+                      {% endif %}
+                    </td>
+
+                    <td>
+                      <form method="post" action="{% url 'update_visit_status' r.id %}">
+                        {% csrf_token %}
+                        <select name="visit_status" class="form-control" required>
+                          <option value="Pending" {% if r.visit_status == 'Pending' %}selected{% endif %}>Pending</option>
+                          <option value="Scheduled" {% if r.visit_status == 'Scheduled' %}selected{% endif %}>Scheduled</option>
+                          <option value="Completed" {% if r.visit_status == 'Completed' %}selected{% endif %}>Completed</option>
+                          <option value="Cancelled" {% if r.visit_status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary mt-1">Update</button>
+                      </form>
+                      <span class="badge 
+                        {% if r.visit_status == 'Completed' %}badge-success
+                        {% elif r.visit_status == 'Scheduled' %}badge-info
+                        {% elif r.visit_status == 'Pending' %}badge-warning
+                        {% elif r.visit_status == 'Cancelled' %}badge-danger
+                        {% endif %} mt-1">
+                        {{ r.visit_status }}
+                      </span>
+                    </td>
+
+                    <td>
+                      {% if r.visit_status == 'Completed' %}
+                        {% if r.assignworktable_set.all %}
+                          <span class="badge badge-success">✔ Work Completed</span>
+                        {% else %}
+                          <a href="{% url 'update_work_completion' r.id %}" class="btn btn-sm btn-warning">
+                            Update Work Completion
+                          </a>
+                        {% endif %}
+                      {% else %}
+                        <span class="text-muted">Waiting for Completion</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="8" class="text-center text-danger">No accepted service requests found.</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    {% include "adminhome/script.html" %}
+    {% include "adminhome/footer.html" %}
+  </body>
+</html>          

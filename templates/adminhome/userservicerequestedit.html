@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "adminhome/meta_tag.html" %}
+  </head>
+  <body class="app sidebar-mini rtl">
+    <!-- Navbar -->
+    {% include "adminhome/userheader.html" %}
+    <!-- Sidebar menu -->
+    {% include "adminhome/usersidebar.html" %}
+    <main class="app-content">
+      <div class="app-title">
+        <div>
+          <h1><i class="fa fa-edit"></i> Service Request</h1>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="tile">
+            <h3 class="tile-title">Request For Service</h3>
+            <div class="tile-body">
+              <form name="form1" method="post" action="/service/userservicerequestform/">
+                {% csrf_token %}
+                <table width="100%" border="0" align="center">
+                  {% for u in usreq %}
+                  <tr>
+                    <td><div align="center">Service</div></td>
+                    <td>
+                      <input type="hidden" name="ussid" class="form-control" value="{{ u.id }}">{{ u.servicename }}
+                        
+                    </td>
+                  </tr>
+                  {% endfor %}
+
+                  <tr>
+                    <td><div align="center">User ID</div></td>
+                    <td>
+                      <input type="hidden" name="usuid" id="usuid" class="form-control" value="{{ request.session.u_id }}">
+                      {{ request.session.userrname }}
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td><div align="center">Request Date</div></td>
+                    <td>
+                      <input name="rdate" type="text" readonly id="rdate" class="form-control" value="{{ cd }}">
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td><div align="center">Worker Details</div></td>
+                    <td>
+                      {% for w in wn %}
+                      <input name="w_id" type="hidden" id="w_id" class="form-control" value="{{ w.id }}">
+                      {{ w.workersname }} &nbsp; Exp: {{ w.workersexperience }} Years
+                      {% endfor %}
+                    </td>
+                  </tr>
+
+                  <!-- New Fields -->
+                  <tr>
+                    <td><div align="center">Visit Date</div></td>
+                    <td><input type="date" name="visit_date" class="form-control" required></td>
+                  </tr>
+
+                  <tr>
+                    <td><div align="center">Visit Time</div></td>
+                    <td><input type="time" name="visit_time" class="form-control" required></td>
+                  </tr>
+
+                 <tr>
+                    <td><div align="center">Visit Address</div></td>
+                    <td>
+                      <textarea name="visit_address" class="form-control"  id="visit_address"></textarea>
+                    </td>
+                  </tr>
+                    
+
+                  <tr>
+                    <td colspan="2" align="center">
+                      <input type="submit" name="Submit" value="Submit" class="btn btn-primary">
+                      &nbsp;&nbsp;
+                      <input type="reset" name="Reset" value="Reset" class="btn btn-danger">
+                    </td>
+                  </tr>
+                </table>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    {% include "adminhome/script.html" %}
+  </body>
+</html>

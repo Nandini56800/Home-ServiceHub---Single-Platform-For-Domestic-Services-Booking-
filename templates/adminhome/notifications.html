@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  {%include "adminhome/meta_tag.html"%}
+  </head>
+  <body class="app sidebar-mini rtl">
+    <!-- Navbar-->
+ 
+  {%include "adminhome/userheader.html"%}
+    <!-- Sidebar menu-->
+   
+    {%include "adminhome/usersidebar.html"%}
+    <link href="/static/css/main.css" rel="stylesheet" />
+
+
+    
+            
+          
+
+  <main class="app-content">
+    <div class="app-title">
+      <h1><i class="fa fa-bell"></i> Service Notifications</h1>
+    </div>
+
+    <div class="tile">
+      <div class="tile-body">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Request Date</th>
+              <th>Visit Status</th>
+              <th>Visit Details</th>
+              <th>Payment Status</th>
+              <th>Work Info</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for req in user_requests %}
+              <tr>
+                <td>{{ req.serviceid }}</td>
+                <td>{{ req.requestdate }}</td>
+                <td>
+                  <span class="badge
+                    {% if req.visit_status == 'Completed' %}badge-success
+                    {% elif req.visit_status == 'Scheduled' %}badge-info
+                    {% elif req.visit_status == 'Pending' %}badge-warning
+                    {% elif req.visit_status == 'Cancelled' %}badge-danger
+                    {% endif %}">
+                    {{ req.visit_status }}
+                  </span>
+                </td>
+                <td>
+                  {% if req.visit_date %}
+                    Date: {{ req.visit_date }}<br>
+                    Time: {{ req.visit_time }}<br>
+                    Address: {{ req.visit_address|default:"Same as user" }}
+                  {% else %}
+                    <em>Not yet scheduled</em>
+                  {% endif %}
+                </td>
+                
+                  <td>
+  {% if req.assignworktable_set.exists %}
+    {% for w in req.assignworktable_set.all %}
+      Amount: ₹{{ w.totalamount }}<br>
+      Description: {{ w.workdescription }}<br>
+      {% if w.payment_status == "Pending" %}
+        <form action="{% url 'razorpay_payment' w.id %}" method="post">
+          {% csrf_token %}
+          <label>Select Payment Method:</label>
+          <select name="method" class="form-control mb-1" required>
+            <option value="">Choose</option>
+            <option value="cash">Cash</option>
+            <option value="online">Razorpay</option>
+          </select>
+          <button type="submit" class="btn btn-sm btn-primary">Proceed</button>
+        </form>
+      {% else %}
+        <span class="badge badge-success">{{ w.payment_status }}</span>
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    <span class="badge badge-secondary">Pending</span>
+  {% endif %}
+</td>
+
+                </td>
+                <td>
+                  {% for w in req.assignworktable_set.all %}
+                    Amount: ₹{{ w.totalamount }}<br>
+                    Description: {{ w.workdescription }}<br>
+                    Done by: {{ w.workdoneby }}<br>
+                    Date: {{ w.completeddate }}<br>
+                    {% if w.remarks %}Remarks: {{ w.remarks }}<br>{% endif %}
+                    {% if w.workphoto %}
+                      <img src="{{ w.workphoto.url }}" width="100" class="img-thumbnail mt-1">
+                    {% endif %}
+                  {% endfor %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="6" class="text-center text-danger">No service requests found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "adminhome/meta_tag.html" %}
+  </head>
+  <body class="app sidebar-mini rtl">
+    {% include "adminhome/header.html" %}
+    {% include "adminhome/sidebar.html" %}
+
+    <main class="app-content">
+      <div class="app-title">
+        <div>
+          <h1><i class="fa fa-check-circle"></i> Update Work Completion</h1>
+          <p>Fill the final work details for: <strong>{{ sr.serviceid }}</strong></p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8">
+          <div class="tile">
+            <h3 class="tile-title">Work Completion Form</h3>
+            <div class="tile-body">
+              <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-group">
+                  <label>Service Request ID</label>
+                  <input type="text" readonly class="form-control" value="{{ sr.id }}">
+                </div>
+
+                <div class="form-group">
+                  <label>Assign Status</label>
+                  <select name="assignstatus" class="form-control" required>
+                    <option value="Completed">Completed</option>
+                    <option value="Uncompleted">Uncompleted</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Work Description</label>
+                  <textarea name="workdescription" class="form-control" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Total Amount</label>
+                  <input type="text" name="totalamount" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Completed Date</label>
+                  <input type="date" name="completeddate" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Work Done By (e.g. Worker Name)</label>
+                  <input type="text" name="workdoneby" class="form-control" required value="{{ sr.wid.workersname }}">
+                </div>
+
+                <div class="form-group">
+                  <label>Remarks (optional)</label>
+                  <textarea name="remarks" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Upload Work Photo</label>
+                  <input type="file" name="workphoto" accept="image/*" class="form-control-file" required>
+                </div>
+
+                <div class="form-group text-center">
+                  <button type="submit" class="btn btn-primary">Submit Completion</button>
+                  <a href="{% url 'accepted_request' %}" class="btn btn-secondary">Cancel</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    {% include "adminhome/script.html" %}
+    {% include "adminhome/footer.html" %}
+  </body>
+</html>

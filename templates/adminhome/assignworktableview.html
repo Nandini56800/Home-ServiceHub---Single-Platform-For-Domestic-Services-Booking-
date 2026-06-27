@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "adminhome/meta_tag.html" %}
+  </head>
+  <body class="app sidebar-mini rtl">
+    {% include "adminhome/header.html" %}
+    {% include "adminhome/sidebar.html" %}
+
+    <main class="app-content">
+      <div class="app-title">
+        <h1><i class="fa fa-check-circle"></i> Work Done History</h1>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="tile">
+            <div class="tile-body">
+              <table class="table table-bordered table-hover" id="sampleTable">
+                <thead>
+                  <tr>
+                    <th>SL No</th>
+                    <th>Service</th>
+                    <th>Requested By</th>
+                    <th>Worker</th>
+                    <th>Status</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Completed Date</th>
+                    <th>Remarks</th>
+                    <th>Photo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for a in awt %}
+                  <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ a.servicerequestid.serviceid }}</td>
+                    <td>{{ a.servicerequestid.userid }}</td>
+                    <td>{{ a.workdoneby }}</td>
+                    <td><span class="badge badge-success">{{ a.assignstatus }}</span></td>
+                    <td>{{ a.workdescription }}</td>
+                    <td>₹ {{ a.totalamount }}</td>
+                    <td>{{ a.completeddate }}</td>
+                    <td>{{ a.remarks|default:"—" }}</td>
+                    <td>
+                      {% if a.workphoto %}
+                        <img src="{{ a.workphoto.url }}" width="100" class="img-thumbnail">
+                      {% else %}
+                        <em>No photo</em>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="10" class="text-center text-danger">No work history found.</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    {% include "adminhome/script.html" %}
+    {% include "adminhome/footer.html" %}
+  </body>
+</html>

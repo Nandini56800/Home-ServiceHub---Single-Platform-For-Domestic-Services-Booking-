@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  {%include "adminhome/meta_tag.html"%}
+  </head>
+  <body class="app sidebar-mini rtl">
+    <!-- Navbar-->
+    {%include "adminhome/header.html"%}
+    <!-- Sidebar menu-->
+    {%include "adminhome/sidebar.html"%}
+  
+    <main class="app-content">
+      <div class="app-title">
+        <div>
+          <h1><i class="fa fa-edit"></i> Form Samples</h1>
+          <p>Sample forms</p>
+        </div>
+        <ul class="app-breadcrumb breadcrumb">
+          <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
+          <li class="breadcrumb-item">Forms</li>
+          <li class="breadcrumb-item"><a href="#">Sample Forms</a></li>
+        </ul>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="tile">
+            <h3 class="tile-title">Vertical Form</h3>
+            <div class="tile-body">
+<form id="formID" name="formID" method="post" action="/service/servicedetailsform/" >
+
+
+  {% csrf_token %}
+  <p align="center">Expenses</p>
+  <table width="272" height="288" border="0" align="center">
+    
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">Service name </div></td>
+      <td><div align="center">
+        <input name="sname" type="text" id="sname" class="validate[required] form-control" required>
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">service type </div></td>
+      <td><div align="center">
+        <input name="stype" type="text" id="stype" class="validate[required] form-control" required>
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center"> Services Description</div></td>
+      <td><div align="center">
+        <textarea name="sdescription" type="date" id="sdescription" class="validate[required] form-control" required></textarea>
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">Service charges</div></td>
+      <td><div align="center">
+        <input name="samount" type="text" id="samount" class="validate[required] form-control" required >
+      </div></td>
+    </tr>
+    <tr>
+          <tr>
+      <td height="23" colspan="3"><div align="center">
+        <input type="submit" name="Submit" value="Submit" class="btn btn-primary" >
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        
+<input type="reset" name="Reset" value="Reset" class="btn btn-danger btn">
+      </div></td>
+    </tr>
+  </table>
+  <p>&nbsp;</p>
+</form>
+ </div>
+
+           
+          </div>
+        </div>
+        
+       
+    </main>
+    <!-- Essential javascripts for application to work-->
+    {%include "adminhome/script.html"%}
+    
+  </body>
+  {%include "adminhome/val.html"%}
+</html>

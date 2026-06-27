@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  {%include "adminhome/meta_tag.html"%}
+  </head>
+  <body class="app sidebar-mini rtl">
+    <!-- Navbar-->
+    {%include "adminhome/header.html"%}
+    <!-- Sidebar menu-->
+    {%include "adminhome/sidebar.html"%}
+    <main class="app-content">
+      <div class="app-title">
+        <div>
+          <h1><i class="fa fa-th-list"></i> Request Status</h1>
+          
+        </div>
+        <ul class="app-breadcrumb breadcrumb side">
+           </ul>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="tile">
+            <div class="tile-body">
+              <table class="table table-hover table-bordered" id="sampleTable">
+                <thead>
+                  <tr>
+    <th>SL no</th>
+    
+    <th>Service</u></th>
+    <th>Requested By</th>
+    <th>Date</th>
+    <th>Status</th>
+    <th >Action</th>
+    
+  </tr>
+  </thead>
+  <tbody>
+  {% for r in ussereq%}
+  <tr>
+    <td>&nbsp;{{forloop.counter}}</td>
+    
+    <td>&nbsp;{{r.serviceid}}</td>
+    <td>&nbsp;{{r.userid}}
+       <p>Location :{{r.useraddress}}</p>
+       <p>Contact No: {{r.usercontactnumber}}</p>
+
+    </td>
+    <td>&nbsp;{{r.requestdate}}</td>
+
+    <!-- STATUS -->
+    {% if r.requeststatus == 'New Request' %}
+      <td class="btn btn-info">
+       Hey! <font color="yellow" style="background-color: rgb(12, 2, 2);">{{r.wid}}</font>,
+       You have got a new request!
+     </td>
+    {% elif r.requeststatus == 'Accepted' %}
+      <td class="btn btn-success">
+        I have accepted the request of
+        <font color="yellow" style="background-color: rgb(12, 2, 2);">{{r.userid}}</font>
+      </td>
+    {% elif r.requeststatus == 'Rejected' %}
+      <td class="btn btn-danger">
+        I have other appointments, sorry
+        <font color="yellow" style="background-color: rgb(12, 2, 2);">{{r.userid}}</font>
+      </td>
+    {% elif r.requeststatus == 'Cancelled' %}
+     <td class="btn btn-warning">
+        <strong>User Cancelled the Request</strong>
+     </td>
+    {% endif %}
+
+    <!-- ACTION -->
+    {% if r.requeststatus == 'New Request' %}
+      <td>
+        <a class="btn btn-success" href="/service/userservicerequestupdate/{{r.id}}?ac=Accepted">Accept</a>
+        <a class="btn btn-danger" href="/service/userservicerequestupdate/{{r.id}}?ac=Rejected">Reject</a>
+      </td>
+    {% else %}
+     <td> - </td>
+    {% endif %}
+
+  </tr>
+ {% endfor %}
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Essential javascripts for application to work-->
+    {%include "adminhome/script.html"%}
+    {%include "adminhome/footer.html"%}
+
+  </body>
+</html>

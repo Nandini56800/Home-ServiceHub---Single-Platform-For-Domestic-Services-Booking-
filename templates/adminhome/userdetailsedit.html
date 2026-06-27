@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  {%include "adminhome/meta_tag.html"%}
+  </head>
+  <body class="app sidebar-mini rtl">
+    <!-- Navbar-->
+    {%include "adminhome/userheader.html"%}
+    <!-- Sidebar menu-->
+    {%include "adminhome/usersidebar.html"%}
+    <main class="app-content">
+      <div class="app-title">
+        <div>
+          <h1><i class="fa fa-edit"></i> User Profile</h1>
+          
+        </div>
+       </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="tile">
+            <h3 class="tile-title">Vertical Form</h3>
+            <div class="tile-body">
+<form name="form1" method="post" action="/service/userdetailsupdate/{{usrd.id}}">
+  {% csrf_token %}
+  <p align="center"></p>
+  <table width="272" height="288" border="0" align="center">
+   
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">userfullname </div></td>
+      <td><div align="center">
+        <input name="ufullname" type="text" id="ufullname" class="form-control"value={{usrd.userfullname}}>
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">usergender </div></td>
+      <td><div align="center">
+        <input name="utype" type="text" id="utype" class="form-control" value={{usrd.usergender}}>
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">DOB</div></td>
+      <td><div align="center">
+        <input name="udate" type="date" id="udate" class="form-control" value="{{usrd.userdob}}">
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">Address</div></td>
+      <td><div align="center">
+        <input name="uaddress" type="text" id="uaddress" class="form-control" value="{{usrd.useraddress}}">
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">email</div></td>
+      <td><div align="center">
+        <input name="uemail" type="email" id="uemail" class="form-control"value="{{usrd.useremail}}">
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">contactnumber</div></td>
+      <td><div align="center">
+        <input name="unumber" type="number" id="unumber" class="form-control"value="{{usrd.usercontactnumber}}">
+      </div></td>
+    </tr>
+    <tr>
+      <td height="23" colspan="3"><div align="center">
+        <input type="submit" name="Submit" value="Submit" class="btn btn-primary" >
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        
+<input type="reset" name="Reset" value="Reset" class="btn btn-danger btn">
+      </div></td>
+    </tr>
+  </table>
+  <p>&nbsp;</p>
+</form>
+ </div>
+
+           
+          </div>
+        </div>
+        
+       
+    </main>
+    <!-- Essential javascripts for application to work-->
+    {%include "adminhome/script.html"%}
+  </body>
+</html>

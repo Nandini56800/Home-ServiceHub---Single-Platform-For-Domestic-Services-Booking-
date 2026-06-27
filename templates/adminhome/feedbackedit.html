@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  {%include "adminhome/meta_tag.html"%}
+  </head>
+  <body class="app sidebar-mini rtl">
+    <!-- Navbar-->
+    {%include "adminhome/header.html"%}
+    <!-- Sidebar menu-->
+    {%include "adminhome/sidebar.html"%}
+    <main class="app-content">
+      <div class="app-title">
+        <div>
+          <h1><i class="fa fa-edit"></i> Form Samples</h1>
+          <p>Sample forms</p>
+        </div>
+        <ul class="app-breadcrumb breadcrumb">
+          <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
+          <li class="breadcrumb-item">Forms</li>
+          <li class="breadcrumb-item"><a href="#">Sample Forms</a></li>
+        </ul>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="tile">
+            <h3 class="tile-title">Vertical Form</h3>
+            <div class="tile-body">
+<form name="form1" method="post" action="/service/feedbackform/{{feedbk.id}}">
+  {% csrf_token %}
+  <p align="center">Expenses</p>
+  <table width="272" height="288" border="0" align="center">
+   
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">user id </div></td>
+      <td><div align="center">
+        <select name="fid" type="text" id="fid" class="form-control" value={{feedbk.userid}}>
+        <option value="">select user details</option>
+          {%for u in user%}
+          <option value="{{u.id}}">{{u.userfullname}}</option>
+          {%endfor%}
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">feedback description </div></td>
+      <td><div align="center">
+        <input name="fdescp" type="text" id="fdescp" class="form-control" value={{feedbk.feedbackdescription}}>
+      </div></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><div align="center">feedback date</div></td>
+      <td><div align="center">
+        <input name="fdate" type="date" id="fdate" class="form-control" value={{feedbk.feedbackdate}}>
+      </div></td>
+    </tr>
+    <tr>
+      <td height="23" colspan="3"><div align="center">
+        <input type="submit" name="Submit" value="Submit" class="btn btn-primary" >
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        
+<input type="reset" name="Reset" value="Reset" class="btn btn-danger btn">
+      </div></td>
+    </tr>
+  </table>
+  <p>&nbsp;</p>
+</form>
+ </div>
+
+           
+          </div>
+        </div>
+        
+       
+    </main>
+    <!-- Essential javascripts for application to work-->
+    {%include "adminhome/script.html"%}
+  </body>
+</html>

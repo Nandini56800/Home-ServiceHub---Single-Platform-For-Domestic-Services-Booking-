@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="description" content="">
+        <meta name="author" content="Tooplate">
+
+        <title>Service Oriented Portal</title>
+
+        <!-- CSS FILES -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+        <link href="/static/homepage/css/bootstrap.min.css" rel="stylesheet">
+
+        <link href="/static/homepage/css/bootstrap-icons.css" rel="stylesheet">
+
+        <link href="/static/homepage/css/magnific-popup.css" rel="stylesheet">
+
+        <link href="/static/homepage/css/tooplate-waso-strategy.css" rel="stylesheet">
+        
+<!--
+
+Tooplate 2130 Waso Strategy
+
+https://www.tooplate.com/view/2130-waso-strategy
+
+Free Bootstrap 5 HTML Template
+
+-->
+
+    </head>
+    
+    <body id="section_1">
+
+        <header class="site-header">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <div class="col-lg-2 col-md-3 col-5">
+                        <p class="text-white mb-0">
+                            <a href="/login/" class="text-white">
+                                <i class="bi-lock-fill site-header-icon me-2">Worker Login</i>
+                                
+                            </a>
+                        </p>
+                        
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-5">
+                        <p class="text-white mb-0">
+                            <a href="/ulogin/" class="text-white">
+                                <i class="bi-lock-fill site-header-icon me-2">User Login</i>
+                                
+                            </a>
+                        </p>
+                        
+                    </div>
+                    
+
+                    <div class="col-lg-3 col-md-3 col-12 ms-auto">
+                        <ul class="social-icon">
+                            <li></li>
+
+                            <li></a></li>
+
+                            
+                            <li></a></li>
+                            <li></a>
+
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+        <nav class="navbar navbar-expand-lg bg-white shadow-lg">
+            <div class="container">
+
+                <a href="#" class="navbar-brand">SERVICE ORIENTED <span class="text-danger">PORTAL</span></a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="#section_1"><small class="small-title"><strong class="text-warning"></strong></small> Home</a>
+                        </li>
+
+                        
+                        
+
+                        
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="#section_5"><small class="small-title"><strong class="text-warning"></strong></small> Sign UP</a>
+                        </li>
+                    </ul>
+                <div>
+                        
+            </div>
+        </nav>
+<br><br><br> <br><br><br> <br><br><br> <br><br>          
+        <main>
+
+            
+                        
+
+           <h1> <strong class="text-warning"  align="center">Welcome To Home Service Hub</h1>
+         "single Plateform For Domestic Services Booking..."   
+        
+
+            <section class="hero-section hero-section-full-height bg-image" id="section_1">
+                <div class="gradient-overlay"></div>
+
+                <div class="contact-container-wrap">
+                    <div class="container">
+                        <div class="row">
+
+                            <div class="col-lg-6 col-12">
+                                <form class="custom-form contact-form" action="/service/userdetailsform/" method="post" role="form" >
+                                    {%csrf_token%}
+                                    <small class="small-title"> <strong class="text-white"></strong></small>
+
+                                    <h2 class="mb-5">Sign Up</h2>
+
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6 col-12">                                    
+                                            <input type="text" name="ufullname" id="ufullname" class="form-control" placeholder="Your Name" required="">
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-12">                                    
+                                            <select type="text" name="utype" id="utype" class="form-control"  required="">
+                                                <option selected>Gender</option>
+                                                <option>Male</option>
+                                                <option>Female</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-12">                                    
+                                            <input type="Date" name="udate" id="udate" class="form-control" placeholder="DOB" required="">
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-12">                                    
+                                            <input type="text" name="unumber" id="unumber" class="form-control" placeholder="Contact No" required="">
+                                        </div>
+
+                                        <div class="col-lg-6 col-md-6 col-12">         
+                                            <input type="email" name="uemail" id="uemail" pattern="[^ @]*@[^ @]*" class="form-control" placeholder="your@gmail.com" required="">
+                                        </div>
+
+                                       <div class="col-lg-6 col-md-6 col-12">
+    <div style="position: relative;">
+        <input type="password" name="upassword" id="upassword" class="form-control" placeholder="Password" required
+               pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@#$%^&+=!]{8,}"
+               title="Minimum 8 characters, with at least one letter and one number">
+        <span toggle="#upassword" class="fa fa-eye toggle-password"
+              style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); cursor: pointer;"></span>
+    </div>
+</div>
+
+
+
+                                        <div class="col-12">
+                                            <textarea class="form-control" rows="7" id="uaddress" name="uaddress" placeholder="Address"></textarea>
+
+                                            <button type="submit" class="form-control">Submit</button>
+                                        </div>
+
+                                    </div>
+                                </form>
+                            </div>
+
+                            
+                                        
+                                        <!-- Copy "embed a map" HTML code from any point on Google Maps -> Share Link  -->
+                                        
+                                        
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="row">
+                        
+                    <div class="col-lg-6 col-12">
+                        <div class="site-footer-wrap d-flex align-items-center">
+                            <p class="copyright-text mb-0 me-4">Copyright © 2036 Waso Strategy Co., Ltd.</p>
+
+                            <ul class="social-icon">
+                                <li><a href="https://facebook.com/tooplate" class="social-icon-link bi-facebook"></a></li>
+
+                                <li><a href="https://pinterest.com/tooplate" class="social-icon-link bi-pinterest"></a></li>
+    
+                                <li><a href="https://twitter.com/minthu" class="social-icon-link bi-twitter"></a></li>
+    
+                                <li><a href="https://www.youtube.com/tooplate" class="social-icon-link bi-youtube"></a></li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 col-12">
+                    	<p class="copyright-text mb-0 me-4">Waso HTML Template is designed by <a href="https://www.tooplate.com/" target="_blank">Tooplate</a></p>
+                    </div>
+
+                </div>
+            </div>
+        </footer>
+
+        <!-- JAVASCRIPT FILES -->
+        <script src="/static/homepage/js/jquery.min.js"></script>
+        <script src="/static/homepage/js/bootstrap.min.js"></script>
+        <script src="/static/homepage/js/jquery.sticky.js"></script>
+        <script src="/static/homepage/js/jquery.magnific-popup.min.js"></script>
+        <script src="/static/homepage/js/magnific-popup-options.js"></script>
+        <script src="/static/homepage/js/click-scroll.js"></script>
+        <script src="/static/homepage/js/custom.js"></script>
+
+    </body>
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggle = document.querySelector(".toggle-password");
+        const input = document.querySelector(toggle.getAttribute("toggle"));
+
+        toggle.addEventListener("click", function () {
+            const type = input.getAttribute("type") === "password" ? "text" : "password";
+            input.setAttribute("type", type);
+            this.classList.toggle("fa-eye");
+            this.classList.toggle("fa-eye-slash");
+        });
+    });
+</script>
